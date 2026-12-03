@@ -123,7 +123,7 @@ footer{text-align:center;padding:1.5rem;font-size:.7rem;color:var(--text3);borde
     <div class="hicon">⚕</div>
     <div><div class="htitle">Intercambio Terapéutico</div><div class="hsub">Área Sanitaria de Vigo</div></div>
   </div>
-  <div class="hmeta">Ed. 02 · Feb 2023<br>C. Farmacia y Terapéutica</div>
+  <div class="hmeta">Ed. 03 · Jun 2025<br>C. Farmacia y Terapéutica</div>
 </header>
 <main>
   <div class="search-wrap">
@@ -171,12 +171,12 @@ footer{text-align:center;padding:1.5rem;font-size:.7rem;color:var(--text3);borde
     </div>
   </div>
 </main>
-<footer>Guía de Intercambio Terapéutico · Área Sanitaria de Vigo · Ed. 02 · 09/02/2023<br>Uso exclusivo para profesionales sanitarios del Área Sanitaria de Vigo</footer>
+<footer>Guía de Intercambio Terapéutico · Área Sanitaria de Vigo · Ed. 03 · 19/06/2025<br>Uso exclusivo para profesionales sanitarios del Área Sanitaria de Vigo</footer>
 <div class="toast" id="toast"></div>
 
 <script>
 // ═══════════════════════════════════════════════════════════════════════
-// BASE DE DATOS  —  Guía IT Área Sanitaria de Vigo Ed.02 · 09/02/2023
+// BASE DE DATOS  —  Guía IT Área Sanitaria de Vigo Ed.03 · 19/06/2025
 // ═══════════════════════════════════════════════════════════════════════
 // Cada entrada tiene:
 //   names[]   — nombres de búsqueda (normalizados sin tildes internamente)
@@ -187,7 +187,7 @@ footer{text-align:center;padding:1.5rem;font-size:.7rem;color:var(--text3);borde
 //   entries[] — filas: { indicacion?, srcDrug, srcDose, via?, alts[{name,dose,via?,note?}] }
 // ═══════════════════════════════════════════════════════════════════════
 
-const GFT_DATE = "09/02/2023";
+const GFT_DATE = "19/06/2025";
 
 // ── MEDICAMENTOS INCLUIDOS EN GFT (búsqueda positiva) ──────────────────
 // presentaciones[] = textos de presentaciones disponibles
@@ -208,8 +208,9 @@ const GFT_INCLUDED = [
   {names:["gliclazida","diamicron","gliclazida 30mg"], grupo:"A10BB – Antidiabéticos sulfonilúreas", presentaciones:["Gliclazida oral (Diamicron®) 30 mg / 24h ¹ (sin ajuste en IR leve-moderada; IR severa → insulina)"]},
   {names:["glimepirida","glimepirida 2mg","amaryl"], grupo:"A10BB – Antidiabéticos sulfonilúreas", presentaciones:["Glimepirida oral 2 mg / 24h ² (ancianos: iniciar 1 mg/día; no usar si ClCr < 30 ml/min)"]},
   {names:["metformina","metformina 850mg","metformina oral"], grupo:"A10BA – Antidiabéticos biguanidas", presentaciones:["Metformina 850 mg oral"]},
-  {names:["sitagliptina","januvia","xelevia","sitagliptina 100mg","sitagliptina 50mg","sitagliptina 25mg"], grupo:"A10BH – Antidiabéticos iDPP-4", presentaciones:["Sitagliptina oral 100 mg / 24h (función renal normal)","Sitagliptina oral 50 mg / 24h (IR moderada ClCr 30-50 ml/min)","Sitagliptina oral 25 mg / 24h (IR grave ClCr <30 ml/min o diálisis)"]},
-  {names:["dapagliflozina","dapaglifozina","forxiga","dapagliflozina 10mg"], grupo:"A10BK – Antidiabéticos iSGLT-2", presentaciones:["Dapagliflozina oral 10 mg / día (DM2 e Insuficiencia cardiaca)"]},
+  {names:["vildagliptina","galvus","jalra","vildagliptina 50mg"], grupo:"A10BH – Antidiabéticos iDPP-4", presentaciones:["Vildagliptina oral 50 mg / 12h (valorar uso de insulina durante la estancia hospitalaria)","Linagliptina oral 5 mg / 24h — disponible solo para insuficiencia renal grave"]},
+  {names:["dapagliflozina","dapaglifozina","forxiga","dapagliflozina 10mg"], grupo:"A10BK – Antidiabéticos iSGLT-2", presentaciones:["Dapagliflozina oral 10 mg / día (DM2 e insuficiencia cardiaca)"]},
+  {names:["empagliflozina","empaglifozina","jardiance","empagliflozina 10mg","empagliflozina 25mg"], grupo:"A10BK – Antidiabéticos iSGLT-2", presentaciones:["Empagliflozina oral 10 mg / día en DM2 (máx 25 mg/día) * ","Empagliflozina oral 10 mg / día en insuficiencia cardiaca *","* Dosis modificable según función renal: consultar ficha técnica"]},
   {names:["insulina"], grupo:"A10A – Insulinas", presentaciones:["Consultar con Farmacia la presentación disponible según pauta"]},
   {names:["calcitriol","rocaltrol","rocaltrol 0.25mcg","calcitriol 0.25mcg"], grupo:"A11CC – Vitamina D", presentaciones:["Calcitriol (Rocaltrol®) 0,25 mcg cáps"]},
   {names:["vitamina d3 gotas","colecalciferol gotas","vitamina d3 2000ui"], grupo:"A11CC – Vitamina D", presentaciones:["Vitamina D3 gotas 2000 UI/ml®"]},
@@ -252,8 +253,8 @@ const GFT_INCLUDED = [
   {names:["candesartán","candesartan","atacand","candesartán 8mg","candesartán 16mg","candesartan 8mg","candesartan 16mg"], grupo:"C09CA – ARA-II", presentaciones:["Candesartán oral 4 mg","Candesartán oral 8 mg","Candesartán oral 16 mg (dosis máx 32 mg/24h)"]},
   {names:["losartán hidroclorotiazida","losartan hidroclorotiazida","losartán/hidroclorotiazida","losartan/hidroclorotiazida","hyzaar","losartán 50mg hidroclorotiazida 12.5mg"], grupo:"C09DA – ARA-II + diurético", presentaciones:["Losartán/Hidroclorotiazida 50/12,5 mg comp","Losartán 50 mg + Hidroclorotiazida 50 mg (Hidrosaluretil®) por separado"]},
   {names:["hidroclorotiazida","hidroclorotiazida 50mg","hidrosaluretil"], grupo:"C03AA – Diuréticos tiazídicos", presentaciones:["Hidroclorotiazida 50 mg comp (Hidrosaluretil®)"]},
-  {names:["simvastatina","simvastatina 10mg","simvastatina 20mg","simvastatina 40mg","zocor"], grupo:"C10AA – Estatinas", presentaciones:["Simvastatina 10 mg oral","Simvastatina 20 mg oral","Simvastatina 40 mg oral (si ClCr<30 ml/min: máx 10 mg/24h)"]},
-  {names:["atorvastatina","atorvastatina 10mg","atorvastatina 20mg","atorvastatina 40mg","atorvastatina 80mg","lipitor","cardyl"], grupo:"C10AA – Estatinas", presentaciones:["Atorvastatina 10 mg oral (mínima disponible en Farmacia)","Atorvastatina 20 mg oral","Atorvastatina 40 mg oral","Atorvastatina 80 mg oral"]},
+  {names:["simvastatina","simvastatina 10mg","simvastatina 20mg","simvastatina 40mg","zocor"], grupo:"C10AA – Estatinas", presentaciones:["Simvastatina 10 mg oral","Simvastatina 20 mg oral","Simvastatina 40 mg oral (si ClCr<30 ml/min: no superar 10 mg/24h)"]},
+  {names:["atorvastatina","atorvastatina 10mg","atorvastatina 20mg","atorvastatina 40mg","atorvastatina 80mg","lipitor","cardyl"], grupo:"C10AA – Estatinas", presentaciones:["Atorvastatina 10 mg oral","Atorvastatina 20 mg oral","Atorvastatina 40 mg oral","Atorvastatina 80 mg oral"]},
   {names:["pravastatina","pravastatina 10mg","pravastatina 20mg","pravastatina 40mg","lipostat"], grupo:"C10AA – Estatinas (uso restringido)", presentaciones:["Pravastatina 10 mg oral","Pravastatina 20 mg oral","Pravastatina 40 mg oral — RESTRINGIDA a pacientes con posaconazol, inhibidores de la proteasa, ciclosporina, claritromicina o eritromicina. En ancianos, IR e IH: inicio 10 mg/24h"]},
   {names:["fenofibrato","fenofibrato 160mg","secalip","lipanthyl"], grupo:"C10AB – Fibratos", presentaciones:["Fenofibrato oral 160 mg / 24h comp (todas las presentaciones son intercambiables entre sí: 100 mg/8h cáps, 160 mg/24h comp, 200 mg/24h micronizado, 250 mg/24h retard, 145 mg/24h comp recubiertos)"]},
   {names:["colestipol","colestipol 5g","colestid"], grupo:"C10AC – Secuestrantes sales biliares", presentaciones:["Colestipol oral 5 g (1 sobre) / 12-24h (máx 30 g/día en 3 tomas)"]},
@@ -311,7 +312,7 @@ const GFT_INCLUDED = [
   {names:["clorazepato","clorazepato 5mg","clorazepato 10mg","clorazepato 15mg","tranxilium"], grupo:"N05BA – Ansiolíticos BZD", presentaciones:["Clorazepato oral 5 mg","Clorazepato oral 10 mg","Clorazepato oral 15 mg"]},
   {names:["citalopram","citalopram 20mg","prisdal"], grupo:"N06AB – ISRS", presentaciones:["Citalopram oral 20 mg / 24h (máx 40 mg/24h; IH y ancianos: máx 20 mg/24h)"]},
   // R
-  {names:["budesonida nasal","budesonida 64mcg","rhinocort"], grupo:"R01AD – Corticoides nasales", presentaciones:["Budesonida nasal 64 mcg/puls · 1 puls/12h cada fosa nasal"]},
+  {names:["mometasona nasal","mometasona","nasonex","mometasona 50mcg"], grupo:"R01AD – Corticoides nasales", presentaciones:["Mometasona nasal 50 mcg/puls · 1-2 puls/24h en cada fosa nasal"]},
   {names:["acetilcisteína","acetilcisteina","acetilcisteína 600mg","fluimucil 600","hidonac"], grupo:"R05CB – Mucolíticos", presentaciones:["Acetilcisteína 300 mg amp iv (Hidonac®)","Acetilcisteína 600 mg sobres orales","Ambroxol 15 mg amp iv (Motosol®) — disponible en GFT","Mesna 200 mg amp — disponible en GFT"]},
   {names:["ebastina","ebastina 10mg","ebastel"], grupo:"R06AX – Antihistamínicos sistémicos", presentaciones:["Ebastina oral 10 mg / 24h"]},
   // Inhaladores GFT
@@ -441,57 +442,51 @@ const DB = [
     entries:[{srcDrug:"Triamcinolona",srcDose:"1 aplicación / 12-24h",via:"rectal",alts:[{name:"Budesonida",dose:"1 enema / 24h",via:"rectal"}]}]},
   // A10BB - Sulfonilúreas
   {id:"glibenclamida",names:["glibenclamida","daonil","glucolon","glibenclamida 5mg"],atc:"A10BB",grupo:"Antidiabéticos – Sulfonilúreas (derivadas urea)",fecha:GFT_DATE,
-    notes:"Se recomienda monitorizar glucemia. ¹ Gliclazida: sin ajuste en IR leve-moderada; IR severa → insulina. ² Glimepirida: ancianos iniciar 1 mg/día; no usar ClCr < 30 ml/min.",
+    notes:"Se recomienda monitorizar glucemia. ¹ Gliclazida: sin ajuste en IR leve-moderada; IR severa → insulina. ² Glimepirida: ancianos iniciar 1 mg/día; no usar ClCr < 30 ml/min. ⚠ En la ed.03 (19/06/2025) la tabla A10BB aparece vacía (solo se conservan las notas al pie) y el registro de cambios no menciona este grupo: se mantiene la equivalencia de la ed.02.",
     entries:[{srcDrug:"Glibenclamida (Daonil®, Glucolon®)",srcDose:"5 mg / 24h",via:"oral",alts:[{name:"Gliclazida (Diamicron®) ¹",dose:"30 mg / 24h",via:"oral"},{name:"Glimepirida ²",dose:"2 mg / 24h",via:"oral"}]}]},
   {id:"glipizida",names:["glipizida","minodiab","glipizida 5mg"],atc:"A10BB",grupo:"Antidiabéticos – Sulfonilúreas (derivadas urea)",fecha:GFT_DATE,
-    notes:"Se recomienda monitorizar glucemia. ¹ Gliclazida: sin ajuste en IR leve-moderada; IR severa → insulina. ² Glimepirida: ancianos iniciar 1 mg/día; no usar ClCr < 30 ml/min.",
+    notes:"Se recomienda monitorizar glucemia. ¹ Gliclazida: sin ajuste en IR leve-moderada; IR severa → insulina. ² Glimepirida: ancianos iniciar 1 mg/día; no usar ClCr < 30 ml/min. ⚠ En la ed.03 (19/06/2025) la tabla A10BB aparece vacía (solo se conservan las notas al pie) y el registro de cambios no menciona este grupo: se mantiene la equivalencia de la ed.02.",
     entries:[{srcDrug:"Glipizida (Minodiab®)",srcDose:"5 mg / 24h",via:"oral",alts:[{name:"Gliclazida (Diamicron®) ¹",dose:"30 mg / 24h",via:"oral"},{name:"Glimepirida ²",dose:"2 mg / 24h",via:"oral"}]}]},
   {id:"glisentida",names:["glisentida","staticum","glisentida 5mg"],atc:"A10BB",grupo:"Antidiabéticos – Sulfonilúreas (derivadas urea)",fecha:GFT_DATE,
-    notes:"Se recomienda monitorizar glucemia. ¹ Gliclazida: sin ajuste en IR leve-moderada; IR severa → insulina. ² Glimepirida: ancianos iniciar 1 mg/día; no usar ClCr < 30 ml/min.",
+    notes:"Se recomienda monitorizar glucemia. ¹ Gliclazida: sin ajuste en IR leve-moderada; IR severa → insulina. ² Glimepirida: ancianos iniciar 1 mg/día; no usar ClCr < 30 ml/min. ⚠ En la ed.03 (19/06/2025) la tabla A10BB aparece vacía (solo se conservan las notas al pie) y el registro de cambios no menciona este grupo: se mantiene la equivalencia de la ed.02.",
     entries:[{srcDrug:"Glisentida (Staticum®)",srcDose:"5 mg / 24h",via:"oral",alts:[{name:"Gliclazida (Diamicron®) ¹",dose:"30 mg / 24h",via:"oral"},{name:"Glimepirida ²",dose:"2 mg / 24h",via:"oral"}]}]},
   {id:"pioglitazona",names:["pioglitazona","actos"],atc:"A10BG",grupo:"Antidiabéticos – Tiazolidindionas",fecha:GFT_DATE,
     notes:"Sin alternativa directa. Suspender y realizar ajustes con insulina según necesidad.",
     entries:[{srcDrug:"Pioglitazona",srcDose:"15-30 mg / 24h (hasta 45 mg/24h)",via:"oral",alts:[{name:"⚠ Suspender tratamiento",dose:"Monitorizar glucemias y ajustar con insulina",via:""}]}]},
-  {id:"vildagliptina",names:["vildagliptina","galvus"],atc:"A10BH",grupo:"Antidiabéticos – iDPP-4",fecha:GFT_DATE,
-    notes:"¹ Valorar uso de insulina durante estancia hospitalaria. ² En IR moderada (ClCr 30-50 ml/min): sitagliptina 50 mg/24h. En IR grave (ClCr <30 ml/min) o diálisis: sitagliptina 25 mg/24h.",
-    entries:[{srcDrug:"Vildagliptina ¹",srcDose:"50 mg / 12h",via:"oral",alts:[{name:"Sitagliptina ²",dose:"100 mg / 24h",via:"oral"}]}]},
+  {id:"sitagliptina",names:["sitagliptina","januvia","xelevia","tesavel","sitagliptina 100mg","sitagliptina 50mg","sitagliptina 25mg"],atc:"A10BH",grupo:"Antidiabéticos – iDPP-4",fecha:GFT_DATE,
+    notes:"Equivalencia según dosis habituales en ficha técnica. ¹ Vildagliptina: valorar uso de insulina durante estancia hospitalaria. ² Sitagliptina: en IR moderada (ClCr 30-50 ml/min) la dosis es 50 mg/24h; en IR grave (ClCr <30 ml/min) o enfermedad renal terminal con hemodiálisis o diálisis peritoneal, 25 mg/24h (sin tener en cuenta el momento de la diálisis). ³ Linagliptina disponible para insuficiencia renal grave.",
+    entries:[{srcDrug:"Sitagliptina ²",srcDose:"100 mg / 24h",via:"oral",alts:[{name:"Vildagliptina ¹",dose:"50 mg / 12h",via:"oral"},{name:"Linagliptina ³",dose:"5 mg / 24h",via:"oral",note:"Solo en IR grave"}]}]},
   {id:"alogliptina",names:["alogliptina","vipidia"],atc:"A10BH",grupo:"Antidiabéticos – iDPP-4",fecha:GFT_DATE,
-    notes:"¹ Valorar uso de insulina durante estancia hospitalaria. Ajuste en IR: ver sitagliptina.",
-    entries:[{srcDrug:"Alogliptina ¹",srcDose:"25 mg / 24h",via:"oral",alts:[{name:"Sitagliptina",dose:"100 mg / 24h",via:"oral"}]}]},
+    notes:"Equivalencia según dosis habituales en ficha técnica. ¹ Valorar uso de insulina durante estancia hospitalaria.",
+    entries:[{srcDrug:"Alogliptina ¹",srcDose:"25 mg / 24h",via:"oral",alts:[{name:"Vildagliptina ¹",dose:"50 mg / 12h",via:"oral"}]}]},
   {id:"linagliptina",names:["linagliptina","trajenta"],atc:"A10BH",grupo:"Antidiabéticos – iDPP-4",fecha:GFT_DATE,
-    notes:"¹ Valorar uso de insulina durante estancia hospitalaria.",
-    entries:[{srcDrug:"Linagliptina ¹",srcDose:"5 mg / 24h",via:"oral",alts:[{name:"Sitagliptina",dose:"100 mg / 24h",via:"oral"}]}]},
+    notes:"Equivalencia según dosis habituales en ficha técnica. ¹ Valorar uso de insulina durante estancia hospitalaria. ³ Linagliptina DISPONIBLE para insuficiencia renal grave: en ese caso puede mantenerse.",
+    entries:[{srcDrug:"Linagliptina ³",srcDose:"5 mg / 24h",via:"oral",alts:[{name:"Vildagliptina ¹",dose:"50 mg / 12h",via:"oral"},{name:"Linagliptina ³",dose:"5 mg / 24h",via:"oral",note:"Mantener si IR grave"}]}]},
   {id:"saxagliptina",names:["saxagliptina","onglyza"],atc:"A10BH",grupo:"Antidiabéticos – iDPP-4",fecha:GFT_DATE,
-    notes:"¹ Valorar uso de insulina durante estancia hospitalaria.",
-    entries:[{srcDrug:"Saxagliptina ¹",srcDose:"5 mg / 24h",via:"oral",alts:[{name:"Sitagliptina",dose:"100 mg / 24h",via:"oral"}]}]},
-  // Combinaciones Metformina + iDPP-4 - nombres exactos de la guía
-  {id:"met_sita",names:["metformina sitagliptina","janumet","velmetia","janumet 50/1000","janumet 50/850"],atc:"A10BH",grupo:"Antidiabéticos – Metformina + iDPP-4 (combinación)",fecha:GFT_DATE,
-    notes:"¹ Dosificación de sitagliptina según equivalencias iDPP-4 de la guía. Ajustar por función renal.",
-    entries:[{srcDrug:"Metformina + Sitagliptina",srcDose:"A dosis habitual",via:"oral",alts:[{name:"Sitagliptina ¹",dose:"Según equivalencias iDPP-4",via:"oral"},{name:"Metformina",dose:"850 mg",via:"oral"}]}]},
-  {id:"met_vilda",names:["metformina vildagliptina","eucreas","zomarist","eucreas 50/850","eucreas 50/1000"],atc:"A10BH",grupo:"Antidiabéticos – Metformina + iDPP-4 (combinación)",fecha:GFT_DATE,
-    notes:"¹ Vildagliptina 50 mg/12h → Sitagliptina 100 mg/24h.",
-    entries:[{srcDrug:"Metformina + Vildagliptina",srcDose:"A dosis habitual",via:"oral",alts:[{name:"Sitagliptina ¹",dose:"100 mg / 24h",via:"oral"},{name:"Metformina",dose:"850 mg",via:"oral"}]}]},
+    notes:"Equivalencia según dosis habituales en ficha técnica. ¹ Valorar uso de insulina durante estancia hospitalaria.",
+    entries:[{srcDrug:"Saxagliptina ¹",srcDose:"5 mg / 24h",via:"oral",alts:[{name:"Vildagliptina ¹",dose:"50 mg / 12h",via:"oral"}]}]},
+  // Combinaciones Metformina + iDPP-4
+  {id:"met_sita",names:["metformina sitagliptina","janumet","velmetia","efficib","janumet 50/1000","janumet 50/850"],atc:"A10BH",grupo:"Antidiabéticos – Metformina + iDPP-4 (combinación)",fecha:GFT_DATE,
+    notes:"¹ Vildagliptina: valorar insulina durante la estancia hospitalaria. Dosificación según las equivalencias iDPP-4 descritas.",
+    entries:[{srcDrug:"Metformina + Sitagliptina",srcDose:"A dosis habitual",via:"oral",alts:[{name:"Vildagliptina ¹",dose:"50 mg / 12h",via:"oral"},{name:"Metformina",dose:"850 mg",via:"oral"}]}]},
   {id:"met_saxa",names:["metformina saxagliptina","komboglyze","komboglyze 2.5/850","komboglyze 2.5/1000"],atc:"A10BH",grupo:"Antidiabéticos – Metformina + iDPP-4 (combinación)",fecha:GFT_DATE,
-    notes:"¹ Saxagliptina 5 mg/24h → Sitagliptina 100 mg/24h.",
-    entries:[{srcDrug:"Metformina + Saxagliptina",srcDose:"A dosis habitual",via:"oral",alts:[{name:"Sitagliptina ¹",dose:"100 mg / 24h",via:"oral"},{name:"Metformina",dose:"850 mg",via:"oral"}]}]},
+    notes:"¹ Vildagliptina: valorar insulina durante la estancia hospitalaria. Dosificación según las equivalencias iDPP-4 descritas.",
+    entries:[{srcDrug:"Metformina + Saxagliptina",srcDose:"A dosis habitual",via:"oral",alts:[{name:"Vildagliptina ¹",dose:"50 mg / 12h",via:"oral"},{name:"Metformina",dose:"850 mg",via:"oral"}]}]},
   {id:"met_lina",names:["metformina linagliptina","jentadueto","jentadueto 2.5/850","jentadueto 2.5/1000"],atc:"A10BH",grupo:"Antidiabéticos – Metformina + iDPP-4 (combinación)",fecha:GFT_DATE,
-    notes:"¹ Linagliptina 5 mg/24h → Sitagliptina 100 mg/24h.",
-    entries:[{srcDrug:"Metformina + Linagliptina",srcDose:"A dosis habitual",via:"oral",alts:[{name:"Sitagliptina ¹",dose:"100 mg / 24h",via:"oral"},{name:"Metformina",dose:"850 mg",via:"oral"}]}]},
+    notes:"¹ Vildagliptina: valorar insulina durante la estancia hospitalaria. Dosificación según las equivalencias iDPP-4 descritas.",
+    entries:[{srcDrug:"Metformina + Linagliptina",srcDose:"A dosis habitual",via:"oral",alts:[{name:"Vildagliptina ¹",dose:"50 mg / 12h",via:"oral"},{name:"Metformina",dose:"850 mg",via:"oral"}]}]},
   {id:"met_alo",names:["metformina alogliptina","vipdomet","vipdomet 12.5/850","vipdomet 12.5/1000"],atc:"A10BH",grupo:"Antidiabéticos – Metformina + iDPP-4 (combinación)",fecha:GFT_DATE,
-    notes:"¹ Alogliptina 25 mg/24h → Sitagliptina 100 mg/24h.",
-    entries:[{srcDrug:"Metformina + Alogliptina",srcDose:"A dosis habitual",via:"oral",alts:[{name:"Sitagliptina ¹",dose:"100 mg / 24h",via:"oral"},{name:"Metformina",dose:"850 mg",via:"oral"}]}]},
-  {id:"empaglifozina",names:["empagliflozina","empaglifozina","jardiance"],atc:"A10BK",grupo:"Antidiabéticos – iSGLT-2",fecha:GFT_DATE,
-    notes:"* Susceptible de modificación de dosis según función renal. Consultar ficha técnica.",
-    entries:[
-      {indicacion:"Diabetes mellitus tipo 2",srcDrug:"Empagliflozina *",srcDose:"10 mg / día (máx 25 mg/día)",via:"oral",alts:[{name:"Dapagliflozina",dose:"10 mg / día",via:"oral"}]},
-      {indicacion:"Insuficiencia cardiaca",srcDrug:"Empagliflozina *",srcDose:"10 mg / día",via:"oral",alts:[{name:"Dapagliflozina",dose:"10 mg / día",via:"oral"}]},
-    ]},
+    notes:"¹ Vildagliptina: valorar insulina durante la estancia hospitalaria. Dosificación según las equivalencias iDPP-4 descritas.",
+    entries:[{srcDrug:"Metformina + Alogliptina",srcDose:"A dosis habitual",via:"oral",alts:[{name:"Vildagliptina ¹",dose:"50 mg / 12h",via:"oral"},{name:"Metformina",dose:"850 mg",via:"oral"}]}]},
+  {id:"met_vilda",names:["metformina vildagliptina","eucreas","icandra","zomarist","eucreas 50/850","eucreas 50/1000"],atc:"A10BH",grupo:"Antidiabéticos – Metformina + iDPP-4 (combinación)",fecha:GFT_DATE,
+    notes:"No figura en la tabla de la guía ed.03: ambos componentes están incluidos en GFT por separado. Administrar los componentes a la dosis que traía el paciente.",
+    entries:[{srcDrug:"Metformina + Vildagliptina",srcDose:"50/850 ó 50/1000 mg / 12h",via:"oral",alts:[{name:"Vildagliptina",dose:"50 mg / 12h",via:"oral"},{name:"Metformina",dose:"850 mg",via:"oral"}]}]},
   {id:"canaglifozina",names:["canagliflozina","canaglifozina","invokana"],atc:"A10BK",grupo:"Antidiabéticos – iSGLT-2",fecha:GFT_DATE,
-    notes:"* Susceptible de modificación de dosis según función renal. Consultar ficha técnica.",
-    entries:[{indicacion:"Diabetes mellitus tipo 2",srcDrug:"Canagliflozina *",srcDose:"100-300 mg / día",via:"oral",alts:[{name:"Dapagliflozina",dose:"10 mg / día",via:"oral"}]}]},
+    notes:"* Medicamento susceptible de modificación de dosis según función renal. Consultar ficha técnica.",
+    entries:[{indicacion:"Diabetes mellitus tipo 2",srcDrug:"Canagliflozina *",srcDose:"100 mg / día (máx 300 mg/día)",via:"oral",alts:[{name:"Dapagliflozina",dose:"DM2: 10 mg / día · IC: 10 mg / día",via:"oral"},{name:"Empagliflozina *",dose:"DM2: 10 mg / día (máx 25 mg/día) · IC: 10 mg / día",via:"oral"}]}]},
   {id:"ertuglifozina",names:["ertugliflozina","ertuglifozina","steglatro"],atc:"A10BK",grupo:"Antidiabéticos – iSGLT-2",fecha:GFT_DATE,
-    notes:"* Susceptible de modificación de dosis según función renal. Consultar ficha técnica.",
-    entries:[{indicacion:"Diabetes mellitus tipo 2",srcDrug:"Ertugliflozina *",srcDose:"5-15 mg / día",via:"oral",alts:[{name:"Dapagliflozina",dose:"10 mg / día",via:"oral"}]}]},
+    notes:"* Medicamento susceptible de modificación de dosis según función renal. Consultar ficha técnica.",
+    entries:[{indicacion:"Diabetes mellitus tipo 2",srcDrug:"Ertugliflozina *",srcDose:"5 mg / día (máx 15 mg/día)",via:"oral",alts:[{name:"Dapagliflozina",dose:"DM2: 10 mg / día · IC: 10 mg / día",via:"oral"},{name:"Empagliflozina *",dose:"DM2: 10 mg / día (máx 25 mg/día) · IC: 10 mg / día",via:"oral"}]}]},
   // Vitamina D - NO incluidos
   {id:"hidroferol_choque",names:["hidroferol choque","calcifediol 3mg","hidroferol 3mg"],atc:"A11CC",grupo:"Vitamina D y análogos",fecha:GFT_DATE,
     notes:"Hidroferol choque® 3 mg solución oral NO está incluido en GFT. Ver alternativas disponibles.",
@@ -757,51 +752,52 @@ const DB = [
     ]},
   // ARA-II + calcioantagonistas
   {id:"olmesartan_amlodipino",names:["olmesartán amlodipino","olmesartan amlodipino","olmesartán/amlodipino","sevikar"],atc:"C09DB",grupo:"ARA-II + Calcioantagonistas",fecha:GFT_DATE,
-    notes:"¹ Combinar Losartán 50 mg comp + Amlodipino 5 ó 10 mg comp (incluidos en GFT).",
+    notes:"¹ Se combinarán las especialidades incluidas en GFT: Losartán 50 mg comp, Amlodipino 5 mg comp y Amlodipino 10 mg comp.",
     entries:[
-      {srcDrug:"Olmesartán/Amlodipino",srcDose:"20/5 mg",via:"oral",alts:[{name:"Losartán/Amlodipino ¹",dose:"80/5 mg",via:"oral"}]},
-      {srcDrug:"Olmesartán/Amlodipino",srcDose:"20/10 mg",via:"oral",alts:[{name:"Losartán/Amlodipino ¹",dose:"80/10 mg",via:"oral"}]},
+      {srcDrug:"Olmesartán/Amlodipino",srcDose:"20/5 mg",via:"oral",alts:[{name:"Losartán/Amlodipino ¹",dose:"50/5 mg",via:"oral"}]},
+      {srcDrug:"Olmesartán/Amlodipino",srcDose:"20/10 mg",via:"oral",alts:[{name:"Losartán/Amlodipino ¹",dose:"50/10 mg",via:"oral"}]},
     ]},
   {id:"telmisartan_amlodipino",names:["telmisartán amlodipino","telmisartan amlodipino","telmisartán/amlodipino","twynsta"],atc:"C09DB",grupo:"ARA-II + Calcioantagonistas",fecha:GFT_DATE,
+    notes:"¹ Se combinarán las especialidades incluidas en GFT: Losartán 50 mg comp, Amlodipino 5 mg comp y Amlodipino 10 mg comp.",
     entries:[
-      {srcDrug:"Telmisartán/Amlodipino",srcDose:"80/5 mg",via:"oral",alts:[{name:"Losartán/Amlodipino",dose:"100/5 mg",via:"oral"}]},
-      {srcDrug:"Telmisartán/Amlodipino",srcDose:"80/10 mg",via:"oral",alts:[{name:"Losartán/Amlodipino",dose:"100/10 mg",via:"oral"}]},
+      {srcDrug:"Telmisartán/Amlodipino",srcDose:"80/5 mg",via:"oral",alts:[{name:"Losartán/Amlodipino ¹",dose:"100/5 mg",via:"oral"}]},
+      {srcDrug:"Telmisartán/Amlodipino",srcDose:"80/10 mg",via:"oral",alts:[{name:"Losartán/Amlodipino ¹",dose:"100/10 mg",via:"oral"}]},
     ]},
   {id:"valsartan_amlodipino",names:["valsartán amlodipino","valsartan amlodipino","valsartán/amlodipino","exforge"],atc:"C09DB",grupo:"ARA-II + Calcioantagonistas",fecha:GFT_DATE,
+    notes:"¹ Se combinarán las especialidades incluidas en GFT: Losartán 50 mg comp, Amlodipino 5 mg comp y Amlodipino 10 mg comp.",
     entries:[
-      {srcDrug:"Valsartán/Amlodipino",srcDose:"80/5 mg",via:"oral",alts:[{name:"Losartán/Amlodipino",dose:"80/5 mg",via:"oral"}]},
-      {srcDrug:"Valsartán/Amlodipino",srcDose:"80/10 mg",via:"oral",alts:[{name:"Losartán/Amlodipino",dose:"80/10 mg",via:"oral"}]},
-      {srcDrug:"Valsartán/Amlodipino",srcDose:"160/5 mg",via:"oral",alts:[{name:"Losartán/Amlodipino",dose:"100/5 mg",via:"oral"}]},
-      {srcDrug:"Valsartán/Amlodipino",srcDose:"160/10 mg",via:"oral",alts:[{name:"Losartán/Amlodipino",dose:"100/10 mg",via:"oral"}]},
+      {srcDrug:"Valsartán/Amlodipino",srcDose:"80/5 mg",via:"oral",alts:[{name:"Losartán/Amlodipino ¹",dose:"50/5 mg",via:"oral"}]},
+      {srcDrug:"Valsartán/Amlodipino",srcDose:"80/10 mg",via:"oral",alts:[{name:"Losartán/Amlodipino ¹",dose:"50/10 mg",via:"oral"}]},
+      {srcDrug:"Valsartán/Amlodipino",srcDose:"160/5 mg",via:"oral",alts:[{name:"Losartán/Amlodipino ¹",dose:"100/5 mg",via:"oral"}]},
+      {srcDrug:"Valsartán/Amlodipino",srcDose:"160/10 mg",via:"oral",alts:[{name:"Losartán/Amlodipino ¹",dose:"100/10 mg",via:"oral"}]},
     ]},
   // Estatinas
-  {id:"fluvastatina",names:["fluvastatina","lescol"],atc:"C10AA",grupo:"Hipolipemiantes – Estatinas",fecha:GFT_DATE,
-    notes:"¹ Si ClCr<30 ml/min: no superar Simvastatina 10 mg/24h. ² Mínima dosis de Atorvastatina disponible en Farmacia. ³ Pravastatina: uso restringido (ver ficha Pravastatina en GFT).",
+  {id:"fluvastatina",names:["fluvastatina","lescol","digaril"],atc:"C10AA",grupo:"Hipolipemiantes – Estatinas",fecha:GFT_DATE,
+    notes:"¹ Simvastatina: si ClCr<30 ml/min se recomienda no aumentar la dosis por encima de 10 mg/24h. Pravastatina disponible, restringida a pacientes en tratamiento concomitante con posaconazol, inhibidores de la proteasa, ciclosporina, claritromicina o eritromicina. En ancianos, IR e IH: dosis inicial 10 mg/24h.",
     entries:[
-      {srcDrug:"Fluvastatina",srcDose:"40 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"10 mg",via:"oral"},{name:"Atorvastatina ²",dose:"10 mg",via:"oral"},{name:"Pravastatina ³",dose:"20 mg",via:"oral"}]},
-      {srcDrug:"Fluvastatina",srcDose:"80 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"20 mg",via:"oral"},{name:"Atorvastatina",dose:"10 mg",via:"oral"},{name:"Pravastatina ³",dose:"40 mg",via:"oral"}]},
+      {srcDrug:"Fluvastatina",srcDose:"40 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"20 mg",via:"oral"}]},
+      {srcDrug:"Fluvastatina",srcDose:"80 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"40 mg",via:"oral"},{name:"Atorvastatina",dose:"10 mg",via:"oral"}]},
     ]},
-  {id:"lovastatina",names:["lovastatina","mevacor"],atc:"C10AA",grupo:"Hipolipemiantes – Estatinas",fecha:GFT_DATE,
-    notes:"¹ Si ClCr<30 ml/min: no superar Simvastatina 10 mg/24h. ² Mínima dosis de Atorvastatina disponible. ³ Pravastatina: uso restringido.",
+  {id:"lovastatina",names:["lovastatina","mevacor","nergadan"],atc:"C10AA",grupo:"Hipolipemiantes – Estatinas",fecha:GFT_DATE,
+    notes:"¹ Simvastatina: si ClCr<30 ml/min se recomienda no aumentar la dosis por encima de 10 mg/24h. Pravastatina disponible, restringida a pacientes en tratamiento concomitante con posaconazol, inhibidores de la proteasa, ciclosporina, claritromicina o eritromicina. En ancianos, IR e IH: dosis inicial 10 mg/24h.",
     entries:[
-      {srcDrug:"Lovastatina",srcDose:"20 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"10 mg",via:"oral"},{name:"Atorvastatina ²",dose:"10 mg",via:"oral"},{name:"Pravastatina ³",dose:"20 mg",via:"oral"}]},
-      {srcDrug:"Lovastatina",srcDose:"40 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"20 mg",via:"oral"},{name:"Atorvastatina",dose:"10 mg",via:"oral"},{name:"Pravastatina ³",dose:"40 mg",via:"oral"}]},
-      {srcDrug:"Lovastatina",srcDose:"80 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"40 mg",via:"oral"},{name:"Atorvastatina",dose:"10 mg",via:"oral"},{name:"Pravastatina ³",dose:"40 mg",via:"oral"}]},
+      {srcDrug:"Lovastatina",srcDose:"20 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"10 mg",via:"oral"}]},
+      {srcDrug:"Lovastatina",srcDose:"40 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"20 mg",via:"oral"}]},
+      {srcDrug:"Lovastatina",srcDose:"80 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"40 mg",via:"oral"},{name:"Atorvastatina",dose:"10 mg",via:"oral"}]},
     ]},
-  {id:"pitavastatina",names:["pitavastatina","livazo"],atc:"C10AA",grupo:"Hipolipemiantes – Estatinas",fecha:GFT_DATE,
-    notes:"¹ Si ClCr<30 ml/min: no superar Simvastatina 10 mg/24h. ² Mínima dosis de Atorvastatina disponible. ³ Pravastatina: uso restringido.",
+  {id:"pitavastatina",names:["pitavastatina","livazo","alipza"],atc:"C10AA",grupo:"Hipolipemiantes – Estatinas",fecha:GFT_DATE,
+    notes:"¹ Simvastatina: si ClCr<30 ml/min se recomienda no aumentar la dosis por encima de 10 mg/24h. Pravastatina disponible, restringida a pacientes en tratamiento concomitante con posaconazol, inhibidores de la proteasa, ciclosporina, claritromicina o eritromicina. En ancianos, IR e IH: dosis inicial 10 mg/24h.",
     entries:[
-      {srcDrug:"Pitavastatina",srcDose:"1 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"10 mg",via:"oral"},{name:"Atorvastatina ²",dose:"10 mg",via:"oral"},{name:"Pravastatina ³",dose:"20 mg",via:"oral"}]},
-      {srcDrug:"Pitavastatina",srcDose:"2 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"20 mg",via:"oral"},{name:"Atorvastatina",dose:"10 mg",via:"oral"},{name:"Pravastatina ³",dose:"40 mg",via:"oral"}]},
-      {srcDrug:"Pitavastatina",srcDose:"4 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"40 mg",via:"oral"},{name:"Atorvastatina",dose:"20 mg",via:"oral"},{name:"Pravastatina ³",dose:"80 mg",via:"oral"}]},
-      {srcDrug:"Pitavastatina",srcDose:"8 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"80 mg",via:"oral"},{name:"Atorvastatina",dose:"40 mg",via:"oral"}]},
+      {srcDrug:"Pitavastatina",srcDose:"1 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"20 mg",via:"oral"}]},
+      {srcDrug:"Pitavastatina",srcDose:"2 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"40 mg",via:"oral"},{name:"Atorvastatina",dose:"10 mg",via:"oral"}]},
+      {srcDrug:"Pitavastatina",srcDose:"4 mg",via:"oral",alts:[{name:"Atorvastatina",dose:"20 mg",via:"oral"}]},
     ]},
   {id:"rosuvastatina",names:["rosuvastatina","crestor","provisacor"],atc:"C10AA",grupo:"Hipolipemiantes – Estatinas",fecha:GFT_DATE,
-    notes:"¹ Si ClCr<30 ml/min: no superar Simvastatina 10 mg/24h. ³ Pravastatina: uso restringido a posaconazol, inhibidores de la proteasa, ciclosporina, claritromicina o eritromicina. En ancianos, IR e IH: inicio 10 mg/24h.",
+    notes:"¹ Simvastatina: si ClCr<30 ml/min se recomienda no aumentar la dosis por encima de 10 mg/24h. Pravastatina disponible, restringida a pacientes en tratamiento concomitante con posaconazol, inhibidores de la proteasa, ciclosporina, claritromicina o eritromicina. En ancianos, IR e IH: dosis inicial 10 mg/24h.",
     entries:[
-      {srcDrug:"Rosuvastatina",srcDose:"5 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"20 mg",via:"oral"},{name:"Atorvastatina",dose:"10 mg",via:"oral"},{name:"Pravastatina ³",dose:"40 mg",via:"oral"}]},
-      {srcDrug:"Rosuvastatina",srcDose:"10 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"40 mg",via:"oral"},{name:"Atorvastatina",dose:"20 mg",via:"oral"},{name:"Pravastatina ³",dose:"80 mg",via:"oral"}]},
-      {srcDrug:"Rosuvastatina",srcDose:"20 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"80 mg",via:"oral"},{name:"Atorvastatina",dose:"40 mg",via:"oral"}]},
+      {srcDrug:"Rosuvastatina",srcDose:"5 mg",via:"oral",alts:[{name:"Simvastatina ¹",dose:"40 mg",via:"oral"},{name:"Atorvastatina",dose:"10 mg",via:"oral"}]},
+      {srcDrug:"Rosuvastatina",srcDose:"10 mg",via:"oral",alts:[{name:"Atorvastatina",dose:"20 mg",via:"oral"}]},
+      {srcDrug:"Rosuvastatina",srcDose:"20 mg",via:"oral",alts:[{name:"Atorvastatina",dose:"40 mg",via:"oral"}]},
       {srcDrug:"Rosuvastatina",srcDose:"40 mg",via:"oral",alts:[{name:"Atorvastatina",dose:"80 mg",via:"oral"}]},
     ]},
   {id:"bezafibrato",names:["bezafibrato","eulitop"],atc:"C10AB",grupo:"Hipolipemiantes – Fibratos",fecha:GFT_DATE,
@@ -990,11 +986,11 @@ const DB = [
     entries:[{srcDrug:"Escitalopram ¹",srcDose:"10 mg / 24h",via:"oral",alts:[{name:"Citalopram ²",dose:"20 mg / 24h",via:"oral"}]}]},
 
   // ══ GRUPO R ══
-  {id:"beclometasona_nasal",names:["beclometasona nasal","beconase"],atc:"R01AD",grupo:"Corticoides nasales",fecha:GFT_DATE,entries:[{srcDrug:"Beclometasona",srcDose:"50 mcg/puls · 2 puls/12h cada fosa nasal",via:"nasal",alts:[{name:"Budesonida",dose:"64 mcg/puls · 1 puls/12h cada fosa nasal",via:"nasal"}]}]},
-  {id:"fluticasona_prop_nasal",names:["fluticasona propionato nasal","flixonase"],atc:"R01AD",grupo:"Corticoides nasales",fecha:GFT_DATE,entries:[{srcDrug:"Fluticasona propionato",srcDose:"50 mcg/puls · 2 puls/12h cada fosa nasal",via:"nasal",alts:[{name:"Budesonida",dose:"64 mcg/puls · 1 puls/12h cada fosa nasal",via:"nasal"}]}]},
-  {id:"fluticasona_fur_nasal",names:["fluticasona furoato nasal","avamys"],atc:"R01AD",grupo:"Corticoides nasales",fecha:GFT_DATE,entries:[{srcDrug:"Fluticasona furoato",srcDose:"27,5 mcg/puls · 2 puls/12h cada fosa nasal",via:"nasal",alts:[{name:"Budesonida",dose:"64 mcg/puls · 1 puls/12h cada fosa nasal",via:"nasal"}]}]},
-  {id:"mometasona_nasal",names:["mometasona nasal","nasonex"],atc:"R01AD",grupo:"Corticoides nasales",fecha:GFT_DATE,entries:[{srcDrug:"Mometasona",srcDose:"50 mcg/puls · 1-2 puls/24h cada fosa nasal",via:"nasal",alts:[{name:"Budesonida",dose:"64 mcg/puls · 1 puls/12h cada fosa nasal",via:"nasal"}]}]},
-  {id:"triamcinolona_nasal",names:["triamcinolona nasal","nasacort"],atc:"R01AD",grupo:"Corticoides nasales",fecha:GFT_DATE,entries:[{srcDrug:"Triamcinolona",srcDose:"55 mcg/puls",via:"nasal",alts:[{name:"Budesonida",dose:"64 mcg/puls · 1 puls/12h cada fosa nasal",via:"nasal"}]}]},
+  {id:"beclometasona_nasal",names:["beclometasona nasal","beconase"],atc:"R01AD",grupo:"Corticoides nasales",fecha:GFT_DATE,entries:[{srcDrug:"Beclometasona",srcDose:"50 mcg/puls · 2 puls/12h en cada fosa nasal",via:"nasal",alts:[{name:"Mometasona",dose:"50 mcg/puls · 1-2 puls/24h en cada fosa nasal",via:"nasal"}]}]},
+  {id:"fluticasona_prop_nasal",names:["fluticasona propionato nasal","fluticasona nasal","flixonase"],atc:"R01AD",grupo:"Corticoides nasales",fecha:GFT_DATE,entries:[{srcDrug:"Fluticasona propionato",srcDose:"50 mcg/puls · 2 puls/12h en cada fosa nasal",via:"nasal",alts:[{name:"Mometasona",dose:"50 mcg/puls · 1-2 puls/24h en cada fosa nasal",via:"nasal"}]}]},
+  {id:"fluticasona_fur_nasal",names:["fluticasona furoato nasal","avamys"],atc:"R01AD",grupo:"Corticoides nasales",fecha:GFT_DATE,entries:[{srcDrug:"Fluticasona furoato",srcDose:"27,5 mcg/puls · 2 puls/12h en cada fosa nasal",via:"nasal",alts:[{name:"Mometasona",dose:"50 mcg/puls · 1-2 puls/24h en cada fosa nasal",via:"nasal"}]}]},
+  {id:"budesonida_nasal",names:["budesonida nasal","budesonida 64mcg","rhinocort"],atc:"R01AD",grupo:"Corticoides nasales",fecha:GFT_DATE,entries:[{srcDrug:"Budesonida",srcDose:"64 mcg/puls · 1 puls/12h",via:"nasal",alts:[{name:"Mometasona",dose:"50 mcg/puls · 1-2 puls/24h en cada fosa nasal",via:"nasal"}]}]},
+  {id:"triamcinolona_nasal",names:["triamcinolona nasal","nasacort"],atc:"R01AD",grupo:"Corticoides nasales",fecha:GFT_DATE,entries:[{srcDrug:"Triamcinolona",srcDose:"55 mcg/puls",via:"nasal",alts:[{name:"Mometasona",dose:"50 mcg/puls · 1-2 puls/24h en cada fosa nasal",via:"nasal"}]}]},
   // Ventolin sol no incluido
   {id:"ventolin_sol",names:["ventolin solucion","ventolin 5mg/ml","salbutamol 5mg/ml"],atc:"R03AC",grupo:"Broncodilatadores SABA – Nebulización",fecha:GFT_DATE,
     notes:"Equivalencias: 1 ml Ventolin® sol → 5 ml Salbuair®; 0,5 ml → 2,5 ml Salbuair®; 0,3 ml → 1,5 ml Salbuair®.",
@@ -1042,7 +1038,7 @@ const DB = [
 // ENTRADAS PERSONALIZADAS
 // ═══════════════════════════════════════════════════════
 let customEntries = [];
-try { customEntries = JSON.parse(localStorage.getItem('cEntries_v3') || '[]'); } catch(e){}
+try { customEntries = JSON.parse(localStorage.getItem('cEntries_v4') || localStorage.getItem('cEntries_v3') || '[]'); } catch(e){}
 
 // ═══════════════════════════════════════════════════════
 // NORMALIZACIÓN (quita tildes y pasa a minúsculas)
@@ -1272,7 +1268,7 @@ function addEntry(){
 }
 function delEntry(id){customEntries=customEntries.filter(e=>e.id!==id);saveCustom();renderCE();showToast('Entrada eliminada');}
 function clearAll(){if(!confirm('¿Eliminar todas las entradas manuales?'))return;customEntries=[];saveCustom();renderCE();showToast('Entradas eliminadas');}
-function saveCustom(){try{localStorage.setItem('cEntries_v3',JSON.stringify(customEntries));}catch(e){}}
+function saveCustom(){try{localStorage.setItem('cEntries_v4',JSON.stringify(customEntries));}catch(e){}}
 function renderCE(){
   const el=document.getElementById('ceList');
   if(!customEntries.length){el.innerHTML='<p style="font-size:.8rem;color:var(--text3)">Sin entradas añadidas.</p>';return;}
@@ -1290,8 +1286,8 @@ function renderCE(){
 // ═══════════════════════════════════════════════════════
 function exportHTML(){
   const src=document.documentElement.outerHTML;
-  const marker=`let customEntries = [];\n  try { customEntries = JSON.parse(localStorage.getItem('cEntries_v3') || '[]'); } catch(e){}`;
-  const replacement=`let customEntries = ${JSON.stringify(customEntries)};\n  try { localStorage.setItem('cEntries_v3', JSON.stringify(customEntries)); } catch(e){}`;
+  const marker=`let customEntries = [];\ntry { customEntries = JSON.parse(localStorage.getItem('cEntries_v4') || localStorage.getItem('cEntries_v3') || '[]'); } catch(e){}`;
+  const replacement=`let customEntries = ${JSON.stringify(customEntries)};\n  try { localStorage.setItem('cEntries_v4', JSON.stringify(customEntries)); } catch(e){}`;
   download(src.replace(marker,replacement),'intercambio_terapeutico.html','text/html');
   showToast('✓ HTML exportado');
 }
